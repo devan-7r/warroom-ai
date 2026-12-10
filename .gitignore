@@ -1,0 +1,36 @@
+# Environment variables
+.env
+backend/.env
+backend/.dev_jwt_secret
+frontend/.env
+frontend/.env.local
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+ENV/
+.pytest_cache/
+*.egg-info/
+
+# SQLite runtime databases
+*.db
+*.sqlite
+*.sqlite3
+warroom.db*
+
+# Node / Frontend
+node_modules/
+frontend/node_modules/
+frontend/dist/
+dist/
+build/
+
+# Logs & OS
+*.log
+logs/
+.DS_Store
+.coverage
+htmlcov/

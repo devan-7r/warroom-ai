@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: warroom-ai-backend
+    runtime: python
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/health
+    envVars:
+      - key: GOOGLE_API_KEY
+        sync: false
+      - key: GEMINI_MODEL
+        value: gemini-3.6-flash
+      - key: DATABASE_URL
+        sync: false
+      - key: FRONTEND_URL
+        sync: false
+      - key: LLM_TIMEOUT_SECONDS
+        value: "90"
+      - key: LLM_MAX_RETRIES
+        value: "2"
+      - key: MAX_REVISION_ATTEMPTS
+        value: "2"

@@ -1,0 +1,86 @@
+"""Ten diverse real-world benchmark scenarios for WARROOM AI evaluation."""
+
+from __future__ import annotations
+
+BENCHMARK_SCENARIOS = [
+    {
+        "id": "SC-01",
+        "title": "Student Management System",
+        "category": "Software Engineering",
+        "complexity": "high",
+        "prompt": "Design a complete student management system with authentication, database, backend APIs and an admin dashboard.",
+        "expected_elements": ["authentication", "rbac", "database", "api", "admin", "validation"],
+    },
+    {
+        "id": "SC-02",
+        "title": "Real-Time Payment Fraud Pipeline",
+        "category": "Data Analysis",
+        "complexity": "high",
+        "prompt": "Architect a low-latency payment fraud detection pipeline processing 5,000 transactions/sec with feature engineering, drift monitoring, and human review escalation.",
+        "expected_elements": ["latency", "feature", "drift", "escalation", "monitoring", "schema"],
+    },
+    {
+        "id": "SC-03",
+        "title": "Single-Tenant to Multi-Tenant SaaS Migration",
+        "category": "Project Planning",
+        "complexity": "high",
+        "prompt": "Create a phased migration plan to convert a single-tenant B2B analytics platform into a secure multi-tenant SaaS with zero downtime and tenant-level isolation.",
+        "expected_elements": ["isolation", "tenant", "zero downtime", "phase", "rollback", "security"],
+    },
+    {
+        "id": "SC-04",
+        "title": "Enterprise AI Support Desk ROI & GTM",
+        "category": "Business",
+        "complexity": "medium",
+        "prompt": "Evaluate the build-vs-buy economics, rollout risks, SLA guarantees, and 6-month go-to-market strategy for an AI-assisted enterprise support desk.",
+        "expected_elements": ["economics", "risk", "sla", "strategy", "milestone", "metrics"],
+    },
+    {
+        "id": "SC-05",
+        "title": "HIPAA-Compliant Telemedicine API",
+        "category": "Software Engineering",
+        "complexity": "high",
+        "prompt": "Design an encrypted telemedicine scheduling and video consultation backend with audit logging, consent tracking, and role-based access control.",
+        "expected_elements": ["encryption", "audit", "consent", "rbac", "api", "database"],
+    },
+    {
+        "id": "SC-06",
+        "title": "RAG Hallucination Mitigation Study",
+        "category": "Research",
+        "complexity": "medium",
+        "prompt": "Compare retrieval-augmented generation architectures for legal document synthesis, focusing on citation grounding, chunking strategies, and hallucination evaluation.",
+        "expected_elements": ["citation", "chunking", "evaluation", "trade-off", "assumptions", "risk"],
+    },
+    {
+        "id": "SC-07",
+        "title": "Distributed Rate Limiter & Quota Service",
+        "category": "Software Engineering",
+        "complexity": "high",
+        "prompt": "Design a multi-region distributed rate limiter supporting token bucket and sliding window quotas with Redis failover and minimal p99 latency impact.",
+        "expected_elements": ["token bucket", "sliding window", "redis", "failover", "latency", "api"],
+    },
+    {
+        "id": "SC-08",
+        "title": "E-Commerce Checkout Microservices Resilience",
+        "category": "Software Engineering",
+        "complexity": "high",
+        "prompt": "Design an idempotent checkout and inventory reservation workflow handling payment webhooks, partial failures, and saga compensation.",
+        "expected_elements": ["idempotency", "saga", "webhook", "inventory", "compensation", "database"],
+    },
+    {
+        "id": "SC-09",
+        "title": "Warehouse Robotics Fleet Scheduling",
+        "category": "General Problem Solving",
+        "complexity": "medium",
+        "prompt": "Formulate an operational coordination strategy for 120 autonomous warehouse robots covering collision avoidance, battery charging queues, and peak-hour SLA.",
+        "expected_elements": ["collision", "charging", "queue", "sla", "bottleneck", "fallback"],
+    },
+    {
+        "id": "SC-10",
+        "title": "SaaS Customer Churn Early Warning System",
+        "category": "Data Analysis",
+        "complexity": "medium",
+        "prompt": "Design an end-to-end churn prediction and customer health scoring system combining product telemetry, billing signals, and automated CS playbooks.",
+        "expected_elements": ["telemetry", "billing", "scoring", "playbook", "pipeline", "validation"],
+    },
+]
