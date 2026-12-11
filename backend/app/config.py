@@ -10,6 +10,7 @@ from pathlib import Path
 from typing import List
 
 from dotenv import load_dotenv
+from pydantic import Field
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 BACKEND_DIR = Path(__file__).resolve().parent.parent
@@ -58,7 +59,13 @@ class Settings(BaseSettings):
     GOOGLE_API_KEY: str = ""
     GEMINI_API_KEY: str = ""
     GEMINI_MODEL: str = "gemini-3.6-flash"
-    DATABASE_URL: str = f"sqlite:///{(BACKEND_DIR / 'warroom.db').as_posix()}"
+    DATABASE_URL: str = Field(
+        default_factory=lambda: (
+            os.getenv("DATABASE_URL")
+            or os.getenv("POSTGRES_URL")
+            or f"sqlite:///{(BACKEND_DIR / 'warroom.db').as_posix()}"
+        )
+    )
     FRONTEND_URL: str = "http://localhost:5173"
     BACKEND_HOST: str = "0.0.0.0"
     BACKEND_PORT: int = 8000
