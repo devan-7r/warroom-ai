@@ -62,6 +62,7 @@ class Settings(BaseSettings):
     DATABASE_URL: str = Field(
         default_factory=lambda: (
             os.getenv("DATABASE_URL")
+            or os.getenv("POSTGRES_URL_NON_POOLING")
             or os.getenv("POSTGRES_URL")
             or f"sqlite:///{(BACKEND_DIR / 'warroom.db').as_posix()}"
         )
