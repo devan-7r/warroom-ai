@@ -17,6 +17,12 @@ class Base(DeclarativeBase):
 def _build_engine():
     settings = get_settings()
     db_url = settings.DATABASE_URL
+    # Vercel/Neon commonly supplies postgresql://, while SQLAlchemy needs an
+    # explicit driver URL when psycopg 3 is used.
+    if db_url.startswith("postgres://"):
+        db_url = "postgresql+psycopg://" + db_url.removeprefix("postgres://")
+    elif db_url.startswith("postgresql://"):
+        db_url = "postgresql+psycopg://" + db_url.removeprefix("postgresql://")
     is_sqlite = db_url.startswith("sqlite")
 
     engine_kwargs: dict = {
